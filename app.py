@@ -103,7 +103,7 @@ def rag_answer(query: str, k: int = 3, max_new_tokens: int = 128):
     
     # 3) Build prompt for the model
     prompt = (
-        "You are a helpful assistant answering questions about university policy.\n"
+        "You are a helpful assistant answering questions about Codebasics bootcamp and courses.\n"
         "Use ONLY the information in the CONTEXT below. If the answer is not in the context, say you don't know.\n\n"
         f"CONTEXT:\n{context}\n\n"
         f"QUESTION: {query}\n"
@@ -125,8 +125,9 @@ def rag_answer(query: str, k: int = 3, max_new_tokens: int = 128):
     return answer, retrieved_docs
 
 # Main UI
-st.title("🤖 FAQ RAG Assistant")
-st.markdown("Ask questions about the knowledge base. Works completely offline!")
+st.title("🎓 Codebasics FAQ Assistant")
+st.markdown("**Your intelligent assistant for Codebasics bootcamp questions**")
+st.markdown("*Ask questions about enrollment, courses, technical support, and more. Works completely offline!*")
 
 # Load models and index
 if not st.session_state.models_loaded:
@@ -150,13 +151,37 @@ with st.sidebar:
     max_tokens = st.slider("Max tokens for answer", 50, 300, 128)
     
     st.markdown("---")
+    st.markdown("### 💡 Sample Questions")
+    sample_questions = [
+        "I have never done programming in my life. Can I take this bootcamp?",
+        "How long will it take to finish this bootcamp?",
+        "What kind of skills can I expect to learn in this bootcamp?",
+        "Do you provide any job assistance?",
+        "Does this bootcamp have lifetime access?",
+        "Can I attend this bootcamp while working full time?",
+        "Is there any prerequisite for taking this bootcamp?",
+        "Why should I trust Codebasics?",
+    ]
+    
+    for i, sq in enumerate(sample_questions):
+        if st.button(f"💬 {sq[:50]}...", key=f"sample_{i}", use_container_width=True):
+            st.session_state.sample_query = sq
+    
+    st.markdown("---")
     st.markdown("### 📊 System Info")
     st.write(f"Device: {st.session_state.device}")
     if st.session_state.index is not None:
         st.write(f"Index size: {st.session_state.index.ntotal} documents")
 
 # Main query interface
-query = st.text_input("Enter your question:", placeholder="e.g., What is the minimum CGPA required?")
+# Check if sample question was clicked
+if 'sample_query' in st.session_state:
+    default_query = st.session_state.sample_query
+    del st.session_state.sample_query
+else:
+    default_query = ""
+
+query = st.text_input("Enter your question:", value=default_query, placeholder="e.g., Can I take this bootcamp if I have no programming experience?")
 
 if st.button("Ask", type="primary") or query:
     if query:
@@ -178,4 +203,5 @@ if st.button("Ask", type="primary") or query:
 # Footer
 st.markdown("---")
 st.markdown("**Note:** This app runs completely offline. All models are loaded locally.")
+st.markdown("**Codebasics** - Empowering learners with data analytics skills")
 

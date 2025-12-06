@@ -1,9 +1,10 @@
-# FAQ RAG Assistant - Offline App
+# Codebasics FAQ Assistant - Offline App
 
-A fully offline Retrieval-Augmented Generation (RAG) application for answering questions from a FAQ knowledge base. Built with Streamlit, FAISS, and Hugging Face transformers.
+A fully offline Retrieval-Augmented Generation (RAG) application for answering questions about Codebasics bootcamp and courses. Built with Streamlit, FAISS, and Hugging Face transformers.
 
 ## Features
 
+- 🎓 **Codebasics Focused**: Specialized for Codebasics bootcamp FAQs
 - 🤖 **Fully Offline**: All models run locally, no API calls required
 - 🔍 **Semantic Search**: Uses FAISS for fast similarity search
 - 💬 **RAG Pipeline**: Combines retrieval with language model generation
